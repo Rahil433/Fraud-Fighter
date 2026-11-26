@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fraud Fighter</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5f7;--card:#fff;--ink:#0f2a3a;--mut:#51677a;--line:#d8e1e8;--brand:#0f2a3a;--on:#fff;--bad:#d6333b;--badbg:#fdecee;--ok:#13805a;--okbg:#e4f5ee;--warn:#b86a00;--warnbg:#fff3de;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1820;--card:#13242f;--ink:#e8f0f5;--mut:#9bb0bf;--line:#264152;--brand:#e8f0f5;--on:#0b1820;--bad:#ff6b73;--badbg:#3a1a1f;--ok:#4cd39b;--okbg:#12342a;--warn:#f2b24c;--warnbg:#3a2c10}}
+:root[data-theme="dark"]{--bg:#0b1820;--card:#13242f;--ink:#e8f0f5;--mut:#9bb0bf;--line:#264152;--brand:#e8f0f5;--on:#0b1820;--bad:#ff6b73;--badbg:#3a1a1f;--ok:#4cd39b;--okbg:#12342a;--warn:#f2b24c;--warnbg:#3a2c10}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.15}
+main{max-width:720px;margin:0 auto;padding:16px 16px 96px}
+header{display:flex;align-items:center;gap:10px;padding:8px 0 14px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--brand);color:var(--on);display:grid;place-items:center;font-size:22px}
+header h1{font-size:24px;font-weight:800}
+header small{display:block;color:var(--mut);font-size:13px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav div{display:flex;width:100%;max-width:720px}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:10px 2px 8px;font:600 12px "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer}
+nav button span{display:block;height:24px}nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 3px 0 var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.hero{background:var(--brand);color:var(--on);border:0}
+.hero h2{font-size:28px;margin-bottom:6px}
+.hero p{margin:0 0 12px;opacity:.85}
+.steps{display:flex;gap:8px;flex-wrap:wrap}
+.steps b{background:var(--on);color:var(--brand);border-radius:99px;padding:6px 14px;font-family:"Bricolage Grotesque",sans-serif}
+.ring{display:flex;align-items:center;gap:16px}
+.ring svg{flex:none}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+button.pri,a.pri{display:inline-block;background:var(--bad);color:#fff;border:0;border-radius:12px;padding:12px 18px;font:700 15px "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer;text-decoration:none}
+button.sec{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font:600 14px system-ui,sans-serif;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+h2.sec{font-size:20px;margin:6px 0 10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
+summary{padding:14px 16px;cursor:pointer;font:700 16px "Bricolage Grotesque",system-ui,sans-serif;list-style:none;display:flex;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;color:var(--mut);font-size:20px}
+details[open] summary::after{content:"–"}
+.dbody{padding:0 16px 14px;color:var(--ink)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;margin-right:6px}
+.t-bad{background:var(--badbg);color:var(--bad)}.t-ok{background:var(--okbg);color:var(--ok)}.t-warn{background:var(--warnbg);color:var(--warn)}
+.dbody p{margin:6px 0}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,sans-serif;resize:vertical}
+.res{margin-top:12px;padding:14px;border-radius:12px}
+.res ul{margin:6px 0 0;padding-left:20px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;font:15px system-ui,sans-serif;cursor:pointer}
+.opt.right{background:var(--okbg);border-color:var(--ok)}.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.chk:last-child{border:0}
+.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--ok);flex:none}
+.chk small{display:block;color:var(--mut)}
+.sos{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+ol.s{padding-left:22px;margin:8px 0}ol.s li{margin-bottom:8px}
+.muted{color:var(--mut);font-size:14px}
+input,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:4px 0 10px;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}.seg button.on{background:var(--brand);color:var(--on);border-color:var(--brand)}.seg button{text-align:left}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid .card{margin:0}.big{font:800 26px "Bricolage Grotesque",sans-serif}
+.why{margin:8px 0 0;padding-left:18px}.why li{margin-bottom:4px}
+.rt{width:100%;border-collapse:collapse;font-size:14px}.rt td{padding:8px 4px;border-top:1px solid var(--line)}.rt td:last-child{text-align:right;white-space:nowrap}
+
+.pwrap{container-type:inline-size;margin-bottom:14px}
+.poster{background:#0f2a3a;color:#fff;border-radius:20px;padding:max(16px,5cqw);display:flex;flex-direction:column;gap:max(14px,3cqw)}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px}.ph b{font:800 max(18px,3.6cqw) "Bricolage Grotesque",system-ui,sans-serif;display:flex;align-items:center;gap:8px}.ph svg{width:max(26px,5cqw);height:max(26px,5cqw)}
+.pill{border:2px solid #fff;border-radius:99px;padding:3px 12px;font-size:max(11px,1.9cqw);font-weight:600}
+.pt{font:800 clamp(38px,11.5cqw,92px)/.98 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.03em}.pt span{display:block}
+.ps{margin:0;color:#cfdde7;font-size:max(15px,2.8cqw);line-height:1.35;max-width:34em}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:max(12px,2.5cqw)}
+.pw,.pn{border-radius:16px;padding:max(14px,3cqw)}.pw{background:#fff;color:#0f2a3a}.pn{background:#13384d}
+.pw h4,.pn h4{margin:0 0 10px;font:800 max(18px,3.1cqw)/1.1 "Bricolage Grotesque",system-ui,sans-serif}
+.ch{display:flex;flex-wrap:wrap;gap:6px}.ch span{background:#fdecee;color:#b3202a;font-weight:600;border-radius:8px;padding:5px 10px;font-size:max(13px,2cqw)}
+.pw p{margin:10px 0 0;color:#3d5668;font-size:max(13px,2cqw);line-height:1.4}
+.pn ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:max(13px,2cqw);line-height:1.35}.pn li{display:flex;gap:8px}.pn li svg{flex:none;width:16px;height:16px;margin-top:2px}
+.pb{background:#e5484d;border-radius:18px;padding:max(14px,3cqw);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.pb big{display:block;font:800 max(34px,8cqw)/1 "Bricolage Grotesque",system-ui,sans-serif;margin:4px 0}.pb small{font-size:max(13px,2cqw);line-height:1.35;display:block}
+.pq{background:#fff;color:#0f2a3a;border-radius:12px;padding:8px;text-align:center;flex:none;font-weight:600;font-size:max(11px,1.8cqw)}.pq svg{display:block;width:max(96px,18cqw);height:max(96px,18cqw)}
+@container (max-width:520px){.pc{grid-template-columns:1fr}.pb{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo" aria-hidden="true">🛡️</div><div><h1>Fraud Fighter</h1><small>Spot it. Stop it. Report it.</small></div></header>
+<div id="view"></div>
+</main>
+<nav aria-label="Main"><div id="tabs" role="tablist"></div></nav>
+<script>
+var TABS=[["start","🆘","Start"],["home","🏠","Home"],["learn","📚","Scams"],["scan","🔍","Check"],["safe","✅","Shield"],["portal","🔐","Portal"],["help","🚨","Help"]];
+var SCAMS=[
+["📩","Phishing and fake links","SMS, email or WhatsApp pretending to be your bank, courier or a government office, with a link to a lookalike site.","Don’t tap the link. Open the official app or type the website yourself."],
+["💸","UPI and payment fraud","“Collect requests” disguised as refunds, or QR codes you are told to scan to receive money.","You never enter a PIN to receive money. Decline any request you didn’t start."],
+["☎️","Fake customer care","Scammers plant fake support numbers in search results, then ask you to install AnyDesk or TeamViewer.","Get support numbers only from the official website or app. Never install remote-access apps for a stranger."],
+["💼","Job and task scams","“Like videos and earn,” easy online work, or a registration fee for a guaranteed job.","No genuine job asks you to pay first. Walk away."],
+["📈","Investment and crypto","Guaranteed high returns, fake trading apps and Telegram “tip” groups.","Nobody can guarantee returns. Check that the platform is registered with SEBI."],
+["👮","Digital arrest and impersonation","Callers posing as police, CBI, customs or TRAI say you are in a case and must stay on video call or pay.","No agency does this. Hang up, then call 1930."],
+["🎁","Lottery, prize and KYC messages","You “won” something you never entered, or must update KYC right now or lose your account.","Real prizes and banks don’t pressure you. Contact the bank on its official number."],
+["🛒","Marketplace scams","Buyers who “accidentally” overpay, sellers asking for advance payment, prices far below market.","Use trusted platforms or cash on delivery. Never scan a QR code to receive money."],
+["🎙️","Voice-clone family emergency","A familiar voice says they are in trouble and need money now. AI can copy voices.","Ask for the family code word, or call back on their known number."]];
+var TIPS=["Stop, verify, then act. Urgency is the scammer’s main tool.","No bank, police officer or company will ask for your OTP, PIN or CVV.","Hang up and call back on the official number. Never use the number the caller gives.","You never need a PIN to receive money.","Agree on a family code word to beat voice-clone calls.","Set low UPI and card limits. Raise them only when needed.","Never open APK files sent over chat, and install apps only from official stores.","No genuine job asks for a registration fee.","Keep social profiles private. Scammers use your details to sound convincing.","Save 1930 in your phone today. Fast reporting can help freeze funds."];
+var CHECK=[
+["Two-factor authentication on email, banking and social accounts","Prefer an authenticator app over SMS"],
+["Unique passwords in a password manager",""],
+["Instant transaction alerts turned on",""],
+["Low daily UPI and card limits set","Raise only when needed"],
+["Family code word agreed","Protects against voice-clone calls"],
+["WhatsApp two-step verification on","Also restrict who can add you to groups"],
+["SIM lock PIN set","Prevents SIM-swap fraud"],
+["Social media profiles set to private",""],
+["No remote-access apps installed","AnyDesk, TeamViewer and similar"],
+["Phone and apps up to date",""],
+["Checked SIMs registered in my name","Sanchar Saathi portal"],
+["1930 saved in my phone","National Cyber Crime Helpline"]];
+var FLAGS=[
+[/\b(otp|pin|cvv|password|passcode)\b/i,"Asks for an OTP, PIN, CVV or password. Genuine organisations never do."],
+[/\b(urgent|immediately|within \d+ (hours?|mins?|minutes?)|last chance|act now|today only|expire[sd]?|blocked|suspended)\b/i,"Creates urgency or fear to rush you."],
+[/(https?:\/\/|www\.|bit\.ly|tinyurl|\.apk\b)/i,"Contains a link or app file. Don’t open it; use the official app or site."],
+[/\b(kyc|update your (pan|aadhaar|account))\b/i,"KYC or account-update pressure is a very common phishing hook."],
+[/\b(lottery|prize|winner|won|reward|gift card|cashback)\b/i,"Prize, reward or cashback you didn’t ask for."],
+[/\b(arrest|cbi|police|customs|trai|court|warrant|narcotics|digital arrest)\b/i,"Mentions arrest or an agency. No agency demands money by call or message."],
+[/\b(anydesk|teamviewer|quicksupport|screen ?share)\b/i,"Asks you to install a remote-access app."],
+[/\b(registration fee|processing fee|deposit|advance payment|pay first)\b/i,"Asks you to pay a fee first."],
+[/\b(guaranteed|double your|daily profit|100% (safe|return)|risk[- ]free)\b/i,"Promises guaranteed or unusually high returns."],
+[/\b(don.?t tell|keep (this )?(secret|confidential)|tell no one)\b/i,"Asks for secrecy so no one can warn you."],
+[/\b(scan (this )?qr|collect request|enter (your )?upi pin)\b/i,"Asks you to scan or approve something to “receive” money."]];
+var store={get:function(k,d){try{var v=localStorage.getItem("ff_"+k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem("ff_"+k,JSON.stringify(v))}catch(e){}}};
+var tab="start",checked=store.get("chk",[]),me=null;
+function $(s){return document.querySelector(s)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function score(){return Math.round(checked.length/CHECK.length*100)}
+function go(t){tab=t;render();window.scrollTo(0,0)}
+function sv(p){return'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'}
+var IC={start:sv('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M14.83 9.17l4.24-4.24M4.93 19.07l4.24-4.24"/>'),home:sv('<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>'),learn:sv('<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/>'),scan:sv('<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>'),safe:sv('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>'),portal:sv('<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'),help:sv('<path d="M7.86 2h8.28L22 7.86v8.28L16.14 22H7.86L2 16.14V7.86z"/><path d="M12 8v4M12 16h.01"/>')};
+function renderTabs(){$("#tabs").innerHTML=TABS.map(function(t){return'<button role="tab" aria-selected="'+(t[0]==tab)+'" onclick="go(\''+t[0]+'\')"><span>'+IC[t[0]]+"</span>"+t[2]+"</button>"}).join("")}
+function ring(p){var r=34,c=2*Math.PI*r,o=c*(1-p/100);return'<svg width="84" height="84" viewBox="0 0 84 84" role="img" aria-label="Protection '+p+' percent"><circle cx="42" cy="42" r="'+r+'" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="42" cy="42" r="'+r+'" fill="none" stroke="var(--ok)" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+o+'" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle" font-size="19" font-weight="800" fill="var(--ink)" font-family="sans-serif">'+p+'%</text></svg>'}
+var V={
+home:function(){var p=score(),d=Math.floor(Date.now()/864e5)%TIPS.length;
+return'<div class="card hero"><h2>Stop. Verify. Then act.</h2><p>Scams work by rushing you. This one habit blocks most of them.</p><div class="steps"><b>Stop</b><b>Verify</b><b>Act</b></div></div>'+
+'<div class="card"><div class="ring">'+ring(p)+'<div><h3>Your protection</h3><p class="muted" style="margin:4px 0 8px">'+(p==100?"Fully shielded. Keep it up.":"Complete your shield checklist to raise it.")+'</p><button class="sec" onclick="go(\'safe\')">Open checklist</button></div></div></div>'+
+'<div class="card"><span class="tag t-warn">Tip of the day</span><p style="margin:8px 0 0;font-size:18px;font-weight:600">'+TIPS[d]+'</p></div>'+
+'<div class="card"><h3>Got a suspicious message?</h3><p class="muted">Paste it and see the red flags.</p><button class="pri" onclick="go(\'scan\')">Check a message</button></div>'+
+'<div class="card"><h3>Never happens</h3><ul style="margin:8px 0 0;padding-left:20px"><li>No police “digital arrest” over video call</li><li>No genuine job asks for a fee</li><li>No bank asks you to move money to a “safe account”</li><li>No one guarantees high returns</li><li>No prize for a contest you never entered</li></ul></div>'},
+learn:function(){return'<h2 class="sec">Know the scams</h2>'+SCAMS.map(function(s){return'<details><summary><span aria-hidden="true">'+s[0]+"</span>"+s[1]+'</summary><div class="dbody"><p><span class="tag t-bad">How it looks</span>'+s[2]+'</p><p><span class="tag t-ok">What to do</span>'+s[3]+"</p></div></details>"}).join("")+
+'<div class="card"><h3>Warning signs</h3><ul style="margin:8px 0 0;padding-left:20px"><li>Urgency, fear or secrecy</li><li>Requests for OTP, PIN, CVV or passwords</li><li>Unknown links, APK files or app installs</li><li>Offers that are too good to be true</li><li>Payment demanded in gift cards, crypto or a personal account</li></ul></div>'},
+scan:function(){return'<h2 class="sec">Check a message</h2><div class="card"><p class="muted" style="margin-top:0">Paste an SMS, WhatsApp or email text. It is checked on your device and goes nowhere.</p><textarea id="msg" aria-label="Message text" placeholder="Paste the message here"></textarea><div style="margin-top:10px;display:flex;gap:8px"><button class="pri" onclick="scan()">Check it</button><button class="sec" onclick="$(\'#msg\').value=\'\';$(\'#out\').innerHTML=\'\'">Clear</button></div><div id="out" aria-live="polite"></div></div><p class="muted">This tool spots common red flags only. A clean result doesn’t prove a message is safe. When in doubt, verify through the official app or number.</p>'},
+safe:function(){var p=score();return'<h2 class="sec">Shield checklist</h2><div class="card"><div class="ring">'+ring(p)+'<div><b>'+checked.length+" of "+CHECK.length+' done</b><p class="muted" style="margin:2px 0 0">Saved on this device.</p></div></div></div><div class="card">'+CHECK.map(function(c,i){return'<label class="chk"><input type="checkbox" '+(checked.indexOf(i)>-1?"checked":"")+' onchange="tog('+i+')"><span><b>'+c[0]+"</b>"+(c[1]?"<small>"+c[1]+"</small>":"")+"</span></label>"}).join("")+'</div><div class="card"><h3>Protect the vulnerable</h3><p class="muted" style="margin-bottom:0">Set up elders’ and teens’ phones with limits and alerts, and teach them to ask before acting on any message about money. Share one scam alert a week with family.</p></div>'},
+help:function(){return'<h2 class="sec">Scammed? Act now</h2><div class="card" style="border-color:var(--bad)"><p style="margin-top:0">Reporting within the first hour gives the best chance of freezing funds.</p><div class="sos"><a class="pri" href="tel:1930">📞 Call 1930</a><a class="sec" style="padding:12px 16px;border-radius:12px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600" href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a></div></div><div class="card"><h3>Next steps</h3><ol class="s"><li>Call <b>1930</b>, the National Cyber Crime Helpline.</li><li>File a report at <b>cybercrime.gov.in</b>.</li><li>Call your bank to block cards and accounts, and dispute the transaction.</li><li>Change passwords and remove any remote-access apps.</li><li>Report the number on <b>Sanchar Saathi</b> (sancharsaathi.gov.in) or Chakshu.</li></ol></div><div class="card"><h3>Keep for evidence</h3><p class="muted" style="margin-bottom:0">Screenshots of chats, phone numbers, UPI IDs, transaction IDs and links. Don’t delete anything.</p></div>'}
+};
+function render(){renderTabs();$("#view").innerHTML=V[tab]()}
+function tog(i){var k=checked.indexOf(i);if(k>-1)checked.splice(k,1);else checked.push(i);store.set("chk",checked);render()}
+function scan(){var t=$("#msg").value.trim(),o=$("#out");if(!t){o.innerHTML='<div class="res t-warn">Paste a message first.</div>';return}
+var hits=FLAGS.filter(function(f){return f[0].test(t)});
+if(!hits.length){o.innerHTML='<div class="res t-warn"><b>No common red flags found.</b><br>Still verify the sender through the official app or number before acting.</div>';return}
+var lvl=hits.length>=3?["t-bad","High risk"]:hits.length==2?["t-warn","Suspicious"]:["t-warn","Be careful"];
+o.innerHTML='<div class="res '+lvl[0]+'"><b>'+lvl[1]+': '+hits.length+' red flag'+(hits.length>1?"s":"")+'</b><ul>'+hits.map(function(h){return"<li>"+h[1]+"</li>"}).join("")+'</ul><p style="margin:10px 0 0"><b>Do this:</b> don’t reply or click. Verify through the official app, and report scams to 1930 if money is involved.</p></div>'}
+/* ---- Simulated server: accounts, transactions, fraud engine (runs in this page; demo only) ---- */
+var ACC={srikanth:{pw:"srikanth123",role:"customer",name:"Srikanth"},manvish:{pw:"manvish123",role:"worker",name:"Manvish"},akash:{pw:"akash123",role:"ceo",name:"Akash"}};
+var SAVED=["grocery mart","mom","electricity board"],BAD=["quickcash-refund@upi","kyc-helpdesk@upi","safe-account-transfer"],AVG=2500;
+var RULES=[["Payee is on the reported-mule list",60],["Amount is far above the customer’s usual spend",30],["Message note contains scam wording (OTP, urgent, KYC, prize…)",30],["Payment from a new device",20],["Payment from an unusual location",25],["3 or more payments within 10 minutes",20],["First payment to this payee",15],["Late-night payment (12am to 5am)",10]];
+var DB=store.get("db",null);
+function seed(){var n=Date.now();DB={bal:48500,tx:[
+{id:1,to:"Grocery Mart",amt:850,note:"",status:"approved",score:0,why:[],t:n-9e6},
+{id:2,to:"Mom",amt:3000,note:"monthly",status:"approved",score:0,why:[],t:n-6e6},
+{id:3,to:"kyc-helpdesk@upi",amt:49000,note:"urgent kyc otp",status:"blocked",score:105,why:[["Payee is on the reported-mule list",60],["Message note contains scam wording: urgent, otp, kyc",30],["First payment to this payee",15]],t:n-4e6},
+{id:4,to:"Rahul Traders",amt:22000,note:"advance payment",status:"held",score:60,why:[["Amount is 9x the customer’s usual spend",15],["First payment to this payee",15],["Payment from a new device",20],["Message note contains scam wording: advance payment",15]],t:n-2e6}]};saveDB()}
+function saveDB(){store.set("db",DB)}
+if(!DB)seed();
+function engine(tx,ctx){var w=[],to=tx.to.toLowerCase();
+if(BAD.indexOf(to)>-1)w.push([RULES[0][0],60]);
+if(tx.amt>AVG*10)w.push(["Amount is "+Math.round(tx.amt/AVG)+"x the customer’s usual spend",30]);else if(tx.amt>AVG*4)w.push(["Amount is "+Math.round(tx.amt/AVG)+"x the customer’s usual spend",15]);
+var f=FLAGS.filter(function(x){return x[0].test(tx.note)});if(f.length){var m=tx.note.match(/otp|pin|urgent|kyc|prize|lottery|arrest|anydesk|advance payment|registration fee|guaranteed|secret/gi)||[];w.push(["Message note contains scam wording"+(m.length?": "+m.filter(function(v,i,a){return a.indexOf(v.toLowerCase())==i||a.indexOf(v)==i}).slice(0,3).join(", ").toLowerCase():""),Math.min(30,f.length*15)])}
+if(ctx.dev=="new")w.push([RULES[3][0],20]);
+if(ctx.loc=="abroad")w.push([RULES[4][0],25]);
+var recent=DB.tx.filter(function(x){return Date.now()-x.t<6e5}).length;if(recent>=2)w.push([RULES[5][0],20]);
+if(SAVED.indexOf(to)<0)w.push([RULES[6][0],15]);
+var h=new Date().getHours();if(h<5)w.push([RULES[7][0],10]);
+var sc=w.reduce(function(a,b){return a+b[1]},0);return{score:sc,why:w,status:sc>=70?"blocked":sc>=35?"held":"approved"}}
+var SERVER={
+login:function(u,p){var a=ACC[(u||"").trim().toLowerCase()];return a&&a.pw===p?{user:u.trim().toLowerCase(),role:a.role,name:a.name}:null},
+send:function(tx,ctx){var r=engine(tx,ctx);tx.id=Date.now();tx.t=Date.now();tx.status=r.status;tx.score=r.score;tx.why=r.why;DB.tx.unshift(tx);if(r.status=="approved")DB.bal-=tx.amt;saveDB();return tx},
+review:function(id,d){DB.tx.forEach(function(x){if(x.id==id&&x.status=="held"){x.status=d=="approve"?"approved":"blocked";x.reviewed=true;if(d=="approve")DB.bal-=x.amt}});saveDB()},
+reset:function(){seed()}};
+/* ---- Portal UI ---- */
+function bandCls(s){return s=="approved"?"t-ok":s=="held"?"t-warn":"t-bad"}
+function label(s){return{approved:"Approved",held:"Held for review",blocked:"Blocked"}[s]}
+function why(tx){var m=Math.min(100,tx.score);return'<div class="bar" style="margin:8px 0"><i style="width:'+m+'%;background:var(--'+(tx.status=="approved"?"ok":tx.status=="held"?"warn":"bad")+')"></i></div><div class="muted">Risk score <b>'+tx.score+'</b> (approve under 35, review 35 to 69, block 70+)</div>'+(tx.why.length?'<ul class="why">'+tx.why.map(function(w){return'<li><b>+'+w[1]+'</b> '+esc(w[0])+"</li>"}).join("")+"</ul>":'<p class="muted" style="margin:6px 0 0">No risk signals found.</p>')}
+function txRow(t,extra){return'<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>₹'+t.amt.toLocaleString("en-IN")+" to "+esc(t.to)+'</b><span class="tag '+bandCls(t.status)+'">'+label(t.status)+"</span></div>"+(t.note?'<div class="muted">Note: “'+esc(t.note)+"”</div>":"")+why(t)+(extra||"")+"</div>"}
+function logout(){me=null;try{sessionStorage.removeItem("ff_me")}catch(e){}render()}
+function doLogin(){var r=SERVER.login($("#lu").value,$("#lp").value);if(!r){$("#lerr").textContent="Wrong username or password. Use a demo account below.";return}me=r;try{sessionStorage.setItem("ff_me",JSON.stringify(r))}catch(e){}render()}
+function fill(u,p){$("#lu").value=u;$("#lp").value=p}
+try{me=JSON.parse(sessionStorage.getItem("ff_me")||"null")}catch(e){me=null}
+var lastTx=null;
+function sendTx(){var to=$("#px").value.trim(),amt=parseFloat($("#pa").value),e=$("#perr");if(!to||!(amt>0)){e.textContent="Enter a payee and an amount above zero.";return}if(amt>DB.bal){e.textContent="Amount is more than your balance.";return}
+lastTx=SERVER.send({to:to,amt:amt,note:$("#pn").value.trim()},{dev:$("#pd").value,loc:$("#pl").value});render()}
+function howItWorks(){return'<div class="card"><h3>How Fraud Fighter spots fraud</h3><ol class="s"><li><b>Collect signals:</b> payee, amount, note, device, location, time and recent activity.</li><li><b>Score rules:</b> every risk signal adds points (table below).</li><li><b>Decide:</b> under 35 is approved, 35 to 69 goes to a worker for review, 70 or more is blocked.</li><li><b>Review and report:</b> workers approve or block held payments, and the CEO sees the trends.</li></ol><table class="rt"><tbody>'+RULES.map(function(r){return"<tr><td>"+r[0]+"</td><td><b>+"+r[1]+"</b></td></tr>"}).join("")+"</tbody></table></div>"}
+V.portal=function(){
+if(!me)return'<h2 class="sec">Portal login</h2><div class="card"><label class="muted" for="lu">Username</label><input id="lu" autocomplete="username"><label class="muted" for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==\'Enter\')doLogin()"><p id="lerr" style="color:var(--bad);margin:8px 0" role="alert"></p><button class="pri" onclick="doLogin()">Log in</button></div><div class="card"><h3>Demo accounts</h3><p class="muted" style="margin-top:0">Tap to fill in. This is a demo: logins are simulated in this page and are not real security.</p><div class="sos"><button class="sec" onclick="fill(\'srikanth\',\'srikanth123\')">👤 Customer</button><button class="sec" onclick="fill(\'manvish\',\'manvish123\')">🧑‍💼 Worker</button><button class="sec" onclick="fill(\'akash\',\'akash123\')">👑 CEO</button></div></div>'+howItWorks();
+var top='<div style="display:flex;justify-content:space-between;align-items:center;margin:6px 0 12px"><h2 class="sec" style="margin:0">'+esc(me.name)+' · '+({customer:"Customer",worker:"Fraud worker",ceo:"CEO"})[me.role]+'</h2><button class="sec" onclick="logout()">Log out</button></div>';
+if(me.role=="customer"){var mine=DB.tx;return top+'<div class="card"><span class="muted">Balance</span><div style="font:800 30px \'Bricolage Grotesque\',sans-serif">₹'+DB.bal.toLocaleString("en-IN")+'</div></div><div class="card"><h3>Send money</h3><label class="muted" for="px">Payee</label><input id="px" list="sv" placeholder="Grocery Mart, or try kyc-helpdesk@upi"><datalist id="sv"><option value="Grocery Mart"><option value="Mom"><option value="Electricity Board"></datalist><label class="muted" for="pa">Amount (₹)</label><input id="pa" type="number" min="1" inputmode="decimal"><label class="muted" for="pn">Note</label><input id="pn" placeholder="e.g. urgent kyc otp"><div class="two"><div><label class="muted" for="pd">Device</label><select id="pd"><option value="known">My usual phone</option><option value="new">New device</option></select></div><div><label class="muted" for="pl">Location</label><select id="pl"><option value="home">Usual location</option><option value="abroad">Unusual location</option></select></div></div><p id="perr" style="color:var(--bad);margin:8px 0" role="alert"></p><button class="pri" onclick="sendTx()">Send</button></div>'+(lastTx?'<h2 class="sec">Fraud check result</h2>'+txRow(lastTx,lastTx.status=="held"?'<p class="muted" style="margin-bottom:0">A fraud worker will review this payment.</p>':lastTx.status=="blocked"?'<p class="muted" style="margin-bottom:0">Money was not sent. If you were asked to pay, call 1930.</p>':""):"")+'<h2 class="sec">History</h2>'+mine.map(function(t){return txRow(t)}).join("")}
+if(me.role=="worker"){var q=DB.tx.filter(function(t){return t.status=="held"}),done=DB.tx.filter(function(t){return t.status!="held"});return top+'<h2 class="sec">Review queue ('+q.length+')</h2>'+(q.length?q.map(function(t){return txRow(t,'<div class="sos"><button class="pri" style="background:var(--ok)" onclick="SERVER.review('+t.id+',\'approve\');render()">Approve</button><button class="pri" onclick="SERVER.review('+t.id+',\'block\');render()">Block</button></div>')}).join(""):'<div class="card muted">Nothing to review. Held payments from customers appear here.</div>')+'<h2 class="sec">Recently decided</h2>'+done.slice(0,6).map(function(t){return txRow(t)}).join("")}
+var T=DB.tx,c=function(s){return T.filter(function(t){return t.status==s}).length},sum=function(s){return T.filter(function(t){return t.status==s}).reduce(function(a,t){return a+t.amt},0)},cnt={};T.forEach(function(t){t.why.forEach(function(w){var k=w[0].split(":")[0].replace(/ is \d+x.*/,"");cnt[k]=(cnt[k]||0)+1})});var ks=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}),mx=cnt[ks[0]]||1;
+return top+'<div class="grid"><div class="card"><span class="muted">Payments</span><div class="big">'+T.length+'</div></div><div class="card"><span class="muted">Blocked</span><div class="big" style="color:var(--bad)">'+c("blocked")+'</div></div><div class="card"><span class="muted">Held</span><div class="big" style="color:var(--warn)">'+c("held")+'</div></div><div class="card"><span class="muted">Money protected</span><div class="big" style="color:var(--ok)">₹'+sum("blocked").toLocaleString("en-IN")+'</div></div></div><div class="card"><h3>What triggers the most alerts</h3>'+(ks.length?ks.map(function(k){return'<div style="margin:10px 0 0"><div style="display:flex;justify-content:space-between;font-size:14px"><span>'+esc(k)+"</span><b>"+cnt[k]+'</b></div><div class="bar"><i style="width:'+cnt[k]/mx*100+'%;background:var(--bad)"></i></div></div>'}).join(""):'<p class="muted">No alerts yet.</p>')+'</div><h2 class="sec">Fraud caught</h2>'+T.filter(function(t){return t.status=="blocked"}).slice(0,5).map(function(t){return txRow(t)}).join("")+'<div class="card"><button class="sec" onclick="if(confirm(\'Reset all demo data?\')){SERVER.reset();lastTx=null;render()}">Reset demo data</button></div>'+howItWorks()};
+
+/* ---- Problem analyser ---- */
+var KB=[
+{id:"phish",n:"Phishing (fake link, site or message)",re:[/link|click|http|www\./i,/sms|e-?mail|message/i,/fake (site|website|page|app)|lookalike|phishing/i,/bank|courier|delivery|parcel fee|account (blocked|suspended)/i],
+why:"Scammers pose as a bank, courier or government office and push you to a lookalike site to steal card details, OTPs or logins.",
+steps:["Don’t open the link again. If you entered card or login details, treat them as stolen.","Open your bank app yourself and check recent transactions.","Report the message as spam and forward it to 1909 (DND) or the Chakshu option on sancharsaathi.gov.in."],
+prev:["Never tap links in unexpected messages. Open the official app or type the site yourself.","Check the web address carefully for small spelling changes.","Banks never ask for OTP, PIN or CVV on a link."]},
+{id:"upi",n:"UPI or QR payment fraud",re:[/upi|gpay|google pay|phonepe|paytm|bhim/i,/qr|scan/i,/collect request|refund|wrong (transfer|payment|number)|received money|cashback/i,/pin/i],
+why:"Receiving money never needs a PIN or a scan. Fraudsters send “collect requests” or QR codes that pull money out of your account.",
+steps:["Decline all pending collect requests in your UPI app.","Change your UPI PIN right away.","Report the fraudster’s UPI ID inside the payment app (Help or Report), and note the transaction ID."],
+prev:["Only enter your PIN to send money, never to receive it.","Decline collect requests you didn’t start.","Set a low daily UPI limit and keep alerts on."]},
+{id:"support",n:"Fake customer care or remote-access scam",re:[/customer care|helpline|support (number|call)|toll[- ]?free/i,/anydesk|teamviewer|quicksupport|remote|screen ?shar/i,/google(d)?|search(ed)?/i,/refund|sim|kyc|electricity|gas|bill/i],
+why:"Fake support numbers appear in search results. The caller then gets you to install a screen-sharing app and empties your account.",
+steps:["Uninstall AnyDesk, TeamViewer or any app the caller asked you to install, and turn on airplane mode first.","From a different device, change your banking and email passwords.","Ask your bank to block net banking and cards until you are safe."],
+prev:["Find customer care numbers only on the official website or app.","Never install a remote-access app for anyone who called you.","Hang up and call the organisation back on its official number."]},
+{id:"job",n:"Job or task scam",re:[/job|work from home|part[- ]?time|task|like (the )?videos|review/i,/registration fee|deposit|pay (first|to join)|training fee/i,/earn|salary|per day|commission/i,/telegram|whatsapp group/i],
+why:"Scammers promise easy income, pay small amounts to build trust, then demand bigger “deposits” that are never returned.",
+steps:["Stop all payments. Do not pay any “unlock” or “tax” fee to get your money back.","Leave the Telegram or WhatsApp group and block the contacts, after saving screenshots.","Report the numbers and payment IDs at cybercrime.gov.in."],
+prev:["No genuine employer asks you to pay to get a job.","Check the company on its official website and LinkedIn.","Be wary of any job that pays for simple tasks like liking videos."]},
+{id:"invest",n:"Investment or crypto fraud",re:[/invest|trading|stock|forex|crypto|bitcoin|ipo/i,/return|profit|double|guaranteed|\d+ ?%/i,/telegram|whatsapp|app|platform|broker/i,/withdraw|tax|unlock|fee/i],
+why:"Fake trading apps show fake profits to push you into depositing more, then block withdrawals behind “fees”.",
+steps:["Stop depositing. Never pay a fee to withdraw your money.","Save the app name, website, chats and every payment receipt.","Report at 1930 and cybercrime.gov.in, and tell your bank which payments went to the platform."],
+prev:["No one can guarantee returns.","Invest only through SEBI-registered brokers (check on sebi.gov.in).","Ignore stock tips from unknown groups and callers."]},
+{id:"arrest",n:"Digital arrest or fake official",re:[/arrest|police|cbi|customs|trai|narcotics|court|warrant|case against|enforcement/i,/video call|skype|stay on (the )?call|don.?t (tell|disconnect)/i,/parcel|courier|drugs|money laundering|aadhaar|sim/i,/fine|transfer|verify (account|money)|safe account/i],
+why:"No agency arrests people by video call or asks for money to “clear” a case. It is pure intimidation, and the aim is to isolate and rush you.",
+steps:["Disconnect the call. You are not under arrest.","Do not transfer anything to a “safe” or “verification” account.","Call 1930 and tell someone you trust right away."],
+prev:["Real police and agencies never demand money or run “digital arrests”.","Courier or SIM threats are scripts. Hang up and call back on a number you look up yourself.","Never stay on a video call because someone told you not to disconnect."]},
+{id:"prize",n:"Lottery, prize or KYC-update scam",re:[/lottery|lucky draw|prize|won|winner|reward|gift/i,/kyc|pan|aadhaar|update (your )?(account|details)/i,/expire|blocked|suspend|within \d+/i,/processing fee|tax|claim/i],
+why:"You are told you won something or must update KYC urgently. The “fee” or the link is the real trap.",
+steps:["Ignore and delete the message. Don’t pay any processing or claim fee.","If you entered details on a link, contact your bank on its official number.","Report the sender on Sanchar Saathi (Chakshu)."],
+prev:["You can’t win a contest you never entered.","Banks update KYC in the app or branch, not through links.","Urgent deadlines are a pressure trick."]},
+{id:"market",n:"Online marketplace scam",re:[/olx|quikr|facebook marketplace|marketplace|listing|ad\b/i,/buyer|seller|sold|selling|buying|advance|token amount/i,/army|cisf|soldier|transfer(red)?|cod|overpa|extra money/i,/scan|qr|collect/i],
+why:"Fake buyers send “payment” requests that actually pull money out. Fake sellers take advance payment and vanish.",
+steps:["Stop and decline any pending payment requests.","Report the listing and the user on the platform.","Share the chat, number and payment proof when you report at 1930."],
+prev:["Never scan a QR or approve a request to receive money.","Pay only after you see and check the product, or use cash on delivery.","Be suspicious of low prices and “army” stories."]},
+{id:"voice",n:"Family-emergency or voice-clone scam",re:[/son|daughter|mother|father|brother|sister|relative|friend|grandson|nephew/i,/accident|hospital|emergency|bail|police|kidnap|jail|trouble/i,/voice|sounded|crying|unknown number|new number/i,/send money|transfer|urgent|don.?t tell/i],
+why:"AI can copy a loved one’s voice. The caller creates panic and demands money before you can check.",
+steps:["Call your family member on their known number and confirm they are safe.","If you paid, call 1930 and your bank immediately.","Alert other relatives, since the scammer may try them next."],
+prev:["Agree on a family code word and ask for it in any money emergency.","Always call back on the saved number before sending money.","Limit voice and video you post publicly."]},
+{id:"hacked",n:"Hacked account or SIM-swap",re:[/hack|hacked|compromis|stolen account|someone (is )?(using|logged)/i,/instagram|facebook|whatsapp|gmail|email|telegram|account/i,/can.?t (log ?in|access)|password changed|new device/i,/sim (stopped|blocked|dead)|no (signal|network)|otp (not|stopped)|sim swap/i],
+why:"Attackers take over accounts with stolen passwords or by swapping your SIM, which also steals your OTPs.",
+steps:["Use the app’s recovery options and change passwords from a safe device.","Turn on two-factor authentication using an authenticator app.","If your SIM stopped working suddenly, call your operator right away and then your bank."],
+prev:["Use unique passwords in a password manager.","Set a SIM lock PIN and turn on WhatsApp two-step verification.","Log out of unknown devices regularly."]},
+{id:"sextort",n:"Blackmail or sextortion",re:[/nude|naked|intimate|private (photo|video)|obscene/i,/blackmail|threat|morph|leak|viral|expose/i,/video call|screenshot|recorded/i,/pay|money|or (i|we) will/i],
+why:"Scammers record or fake private content and threaten to share it unless you pay. Paying doesn’t stop it. It brings more demands.",
+steps:["Do not pay and do not reply further. Take screenshots of everything first.","Report the profile on the platform, then block the contact.","Report at cybercrime.gov.in and 1930. You are the victim, and you can ask for confidential help."],
+prev:["Don’t accept video calls from unknown people.","Keep profiles private and limit who can message you.","Never share intimate content, and remember that screen recordings can’t be taken back."]}];
+var CHIPS=["Someone called saying I’m under digital arrest","I scanned a QR and money was deducted","I got a job offer asking for a fee","Fake bank link asking me to update KYC","They asked me to install AnyDesk","I invested in a trading app and can’t withdraw","My Instagram or WhatsApp was hacked","Someone is blackmailing me with photos"];
+var S={txt:"",money:"",shared:"",when:"",res:null};
+function seg(k,opts){return'<div class="seg" role="group">'+opts.map(function(o){return'<button class="sec'+(S[k]==o[0]?" on":"")+'" aria-pressed="'+(S[k]==o[0])+'" onclick="S.'+k+'=\''+o[0]+'\';render()">'+o[1]+"</button>"}).join("")+"</div>"}
+function recent(t){t=(t||'').toLowerCase();return !/(\d+|few|couple|two|three|several)\s*(days?|weeks?|months?|years?)|last (week|month|year)|long (time )?ago/.test(t)}
+function analyse(){var t=S.txt.trim();if(t.length<8){S.err="Tell me a little more about what happened (a sentence or two).";render();return}S.err="";
+var sc=KB.map(function(k){var m=[];k.re.forEach(function(r){var x=t.match(r);if(x)m.push(x[0].toLowerCase())});return{k:k,s:m.length,m:m}}).filter(function(x){return x.s>0}).sort(function(a,b){return b.s-a.s});
+var flags=FLAGS.filter(function(f){return f[0].test(t)}).map(function(f){return f[1]});
+var urgent=(S.money=="yes"&&recent(S.when))?"critical":(S.money=="yes"||S.shared=="yes")?"high":sc.length&&sc[0].k.id=="sextort"?"high":"watch";
+S.res={top:sc.slice(0,2),flags:flags,urgent:urgent};render();window.scrollTo(0,0)}
+function li(a){return a.map(function(x){return"<li>"+x+"</li>"}).join("")}
+function resView(){var r=S.res,top=r.top[0],now=[];
+var U={critical:["t-bad","Act now: money lost in the last day"],high:["t-bad","Urgent: act today"],watch:["t-warn","No money lost yet. Act to stay safe"]}[r.urgent];
+if(S.money=="yes"){now.push("Call <b>1930</b> now. Keep ready: amount, time, transaction ID and the receiver’s UPI ID or account number.");now.push("Call your bank on the number printed on your card or in its app, and ask them to block the transaction and raise a dispute.");now.push("File a complaint at <b>cybercrime.gov.in</b> and keep the acknowledgement number.")}
+if(S.shared=="yes"){now.push("You shared a secret or installed an app: change your UPI PIN, net-banking and email passwords from another device, and ask your bank to block your cards.");now.push("Remove any remote-access app and run a security scan, then turn on two-factor authentication.")}
+now.push("Don’t reply or send more money, even to “recover” money you lost. Save screenshots, phone numbers, links and receipts as evidence.");
+var steps=top?top.k.steps:["Don’t click, pay or share anything further.","Check with the organisation using its official app or number.","If money or data is involved, call 1930."];
+var prev=[];r.top.forEach(function(x){x.k.prev.forEach(function(p){if(prev.indexOf(p)<0)prev.push(p)})});prev.push("Pause before any urgent money request, then verify through a second channel.","Turn on transaction alerts and set low UPI and card limits.");
+var sig=[];r.top.forEach(function(x){x.m.forEach(function(m){if(sig.indexOf(m)<0)sig.push(m)})});
+return'<h2 class="sec">Your analysis</h2><div class="res '+U[0]+'" style="margin-top:0;margin-bottom:12px"><b>'+U[1]+"</b></div>"+
+'<div class="card"><h3>What this looks like</h3>'+(top?'<p style="margin:8px 0"><b>'+top.k.n+'</b>'+(r.top[1]?'<br><span class="muted">Also similar to: '+r.top[1].k.n+"</span>":"")+'</p><p style="margin:0">'+top.k.why+"</p>":'<p style="margin:8px 0 0">I couldn’t match this to a known scam pattern. It may still be fraud, so treat it carefully and follow the steps below.</p>')+
+(sig.length||r.flags.length?'<h3 style="margin-top:14px;font-size:16px">Signals I found</h3><ul class="why">'+sig.slice(0,6).map(function(s){return"<li>You mentioned “"+esc(s)+"”</li>"}).join("")+r.flags.slice(0,4).map(function(f){return"<li>"+f+"</li>"}).join("")+"</ul>":"")+"</div>"+
+'<div class="card" style="border-color:var(--bad)"><h3>Do this now</h3><ol class="s">'+li(now)+"</ol></div>"+
+'<div class="card"><h3>Next steps for this problem</h3><ol class="s">'+li(steps)+"</ol></div>"+
+'<div class="card"><h3>How to prevent it next time</h3><ul class="why">'+li(prev)+'</ul></div>'+
+'<div class="card"><h3>Who to contact</h3><div class="sos"><a class="pri" href="tel:1930">📞 Call 1930</a><a class="pri" style="background:var(--brand);color:var(--on)" href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a></div><p class="muted" style="margin:10px 0 0">If this left you very upset or scared, talk to someone you trust today. Being targeted is not your fault.</p></div>'+
+'<div class="card"><button class="sec" onclick="S={txt:\'\',money:\'\',shared:\'\',when:\'\',res:null};render()">Check another problem</button> <button class="sec" onclick="go(\'learn\')">Learn about scams</button></div>'}
+V.start=function(){if(S.res)return resView();
+return'<div class="card hero"><h2>What happened?</h2><p>Tell me your problem. I’ll work out the type of fraud, then give you prevention tips and the next steps to take.</p></div>'+
+'<div class="card"><label class="muted" for="pt">Describe it in your own words</label><textarea id="pt" oninput="S.txt=this.value" placeholder="e.g. A man called saying he is from CBI and asked me to stay on a video call">'+esc(S.txt)+'</textarea><p class="muted" style="margin:10px 0 6px">Or tap an example:</p><div class="seg">'+CHIPS.map(function(c,i){return'<button class="sec" onclick="S.txt=CHIPS['+i+'];render()">'+c+"</button>"}).join("")+'</div></div>'+
+'<div class="card"><b>Did you lose money?</b>'+seg("money",[["yes","Yes"],["no","No"],["unsure","Not sure"]])+'<b>Did you share an OTP, PIN or password, or install an app?</b>'+seg("shared",[["yes","Yes"],["no","No"],["unsure","Not sure"]])+'<label for="pw"><b>When did it happen?</b></label><input id="pw" value="'+esc(S.when)+'" oninput="S.when=this.value" placeholder="e.g. 20 minutes ago, this morning, 3 days ago">'+'<p style="color:var(--bad);margin:0 0 8px" role="alert">'+(S.err||"")+'</p><button class="pri" onclick="analyse()">Analyse my problem</button><p class="muted" style="margin:10px 0 0">Your answers are analysed on your device and aren’t sent anywhere.</p></div>'};
+
+/* ---- Scams: major and minor classification ---- */
+var LV=['minor','major','major','major','major','major','minor','minor','major'];
+var IMP=['Often only a nuisance, but one wrong tap can hand over card or login details, so it is the doorway to bigger scams.','Money leaves your account in seconds, often in several small hits.','The caller gets control of your phone, so banking apps and OTPs are exposed and accounts can be emptied.','Starts with small “payments”, then escalates to large deposits that are never returned.','Usually the biggest losses: savings and even loans go into a fake platform that blocks withdrawals.','Victims are frightened and isolated, then pushed into large transfers. The emotional harm is serious.','Usually a small fee, but it collects your details for later scams.','Loss is usually limited to the item price or an advance, if you stay careful.','Panic-driven transfers, plus lasting emotional harm to the family.'];
+var ALL=SCAMS.map(function(s,i){return s.concat([LV[i],IMP[i]])}).concat([
+['🔓','Account hacking and SIM swap','Your WhatsApp or social account is taken over, or your SIM suddenly stops working so scammers receive your OTPs.','Call your mobile operator and bank at once, secure your accounts from another device, and turn on two-factor authentication.','major','Attackers get your OTPs and accounts, which can lead to large losses and misuse of your identity.'],
+['🎭','Blackmail and sextortion','Someone records or fakes private photos or video and threatens to share them unless you pay.','Do not pay. Take screenshots, block the contact, and report at cybercrime.gov.in and 1930.','major','Payment doesn’t stop it. Demands repeat, and the emotional harm can be severe.'],
+['📦','Fake delivery or parcel fee','A text says your parcel is stuck and asks for a small fee through a link.','Ignore it. Check delivery status only in the courier’s own app.','minor','The fee is small, but the payment page steals your card details.']]);
+var POSTER='<div class="pwrap"><section class="poster" aria-label="Fraud awareness poster"><div class="ph"><b><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Fraud Fighter</b><span class="pill">Fraud awareness</span></div><div class="pt"><span style="color:#ff6b73">Stop.</span><span>Verify.</span><span style="color:#7ee0b5">Then act.</span></div><p class="ps">Scammers win by rushing you. One pause before you pay, click or share blocks most frauds.</p><div class="pc"><div class="pw"><h4>Never share with anyone</h4><div class="ch"><span>OTP</span><span>UPI PIN</span><span>CVV</span><span>Passwords</span><span>Screen access</span></div><p>Banks, police and companies never ask for these. You never need a PIN to receive money.</p></div><div class="pn"><h4>This never happens</h4><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="#ff6b73" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Police “digital arrest” on a video call</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="#ff6b73" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>A real job that asks for a fee</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="#ff6b73" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>A bank asking you to move money to a “safe account”</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="#ff6b73" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Guaranteed high returns</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="#ff6b73" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>A prize for a contest you never entered</span></li></ul></div></div><div class="pb"><div><small>Been scammed? Act within the first hour.</small><big>Call 1930</big><small>National Cyber Crime Helpline. Then report at cybercrime.gov.in</small></div><div class="pq"><svg viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" aria-label="QR code that opens Fraud Fighter"><rect width="41" height="41" fill="#fff"/><path d="M4 4h7v1h-7zM13 4h3v1h-3zM19 4h2v1h-2zM22 4h3v1h-3zM27 4h1v1h-1zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM15 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM25 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h4v1h-4zM18 6h3v1h-3zM24 6h2v1h-2zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM19 7h1v1h-1zM22 7h1v1h-1zM25 7h2v1h-2zM28 7h1v1h-1zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM17 8h5v1h-5zM24 8h2v1h-2zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h3v1h-3zM18 9h1v1h-1zM22 9h2v1h-2zM25 9h2v1h-2zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM12 11h1v1h-1zM14 11h2v1h-2zM20 11h1v1h-1zM23 11h6v1h-6zM4 12h1v1h-1zM6 12h5v1h-5zM13 12h1v1h-1zM15 12h1v1h-1zM17 12h2v1h-2zM21 12h1v1h-1zM23 12h2v1h-2zM28 12h1v1h-1zM30 12h5v1h-5zM4 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM13 13h3v1h-3zM17 13h9v1h-9zM27 13h1v1h-1zM30 13h2v1h-2zM33 13h2v1h-2zM36 13h1v1h-1zM6 14h1v1h-1zM10 14h2v1h-2zM15 14h1v1h-1zM17 14h5v1h-5zM25 14h2v1h-2zM30 14h1v1h-1zM32 14h1v1h-1zM34 14h2v1h-2zM4 15h1v1h-1zM6 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM17 15h1v1h-1zM20 15h4v1h-4zM25 15h2v1h-2zM30 15h1v1h-1zM32 15h3v1h-3zM36 15h1v1h-1zM4 16h1v1h-1zM7 16h2v1h-2zM10 16h3v1h-3zM15 16h1v1h-1zM18 16h3v1h-3zM24 16h3v1h-3zM29 16h1v1h-1zM31 16h3v1h-3zM35 16h1v1h-1zM4 17h2v1h-2zM7 17h2v1h-2zM11 17h2v1h-2zM14 17h1v1h-1zM16 17h1v1h-1zM19 17h1v1h-1zM22 17h1v1h-1zM27 17h2v1h-2zM30 17h1v1h-1zM34 17h3v1h-3zM5 18h2v1h-2zM9 18h3v1h-3zM13 18h3v1h-3zM17 18h1v1h-1zM19 18h3v1h-3zM24 18h1v1h-1zM26 18h1v1h-1zM29 18h3v1h-3zM33 18h3v1h-3zM6 19h2v1h-2zM9 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM18 19h2v1h-2zM22 19h1v1h-1zM25 19h1v1h-1zM27 19h8v1h-8zM6 20h1v1h-1zM9 20h2v1h-2zM12 20h2v1h-2zM16 20h2v1h-2zM19 20h3v1h-3zM24 20h1v1h-1zM26 20h1v1h-1zM29 20h1v1h-1zM31 20h2v1h-2zM34 20h1v1h-1zM36 20h1v1h-1zM4 21h2v1h-2zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h2v1h-2zM16 21h1v1h-1zM22 21h4v1h-4zM27 21h1v1h-1zM30 21h2v1h-2zM33 21h2v1h-2zM36 21h1v1h-1zM5 22h2v1h-2zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h4v1h-4zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM29 22h1v1h-1zM31 22h2v1h-2zM34 22h2v1h-2zM5 23h2v1h-2zM8 23h2v1h-2zM13 23h1v1h-1zM17 23h2v1h-2zM20 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM30 23h6v1h-6zM9 24h2v1h-2zM13 24h2v1h-2zM17 24h1v1h-1zM22 24h1v1h-1zM25 24h2v1h-2zM29 24h1v1h-1zM31 24h3v1h-3zM35 24h1v1h-1zM4 25h3v1h-3zM8 25h2v1h-2zM11 25h3v1h-3zM15 25h1v1h-1zM17 25h4v1h-4zM24 25h2v1h-2zM27 25h2v1h-2zM30 25h1v1h-1zM33 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM9 26h2v1h-2zM12 26h3v1h-3zM18 26h1v1h-1zM22 26h2v1h-2zM25 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM12 27h2v1h-2zM15 27h1v1h-1zM17 27h1v1h-1zM20 27h1v1h-1zM23 27h5v1h-5zM29 27h2v1h-2zM32 27h4v1h-4zM4 28h1v1h-1zM7 28h1v1h-1zM10 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM26 28h8v1h-8zM12 29h1v1h-1zM14 29h1v1h-1zM17 29h1v1h-1zM21 29h4v1h-4zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM36 29h1v1h-1zM4 30h7v1h-7zM15 30h1v1h-1zM18 30h2v1h-2zM21 30h1v1h-1zM24 30h1v1h-1zM26 30h3v1h-3zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h2v1h-2zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM19 31h7v1h-7zM27 31h2v1h-2zM32 31h4v1h-4zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM12 32h1v1h-1zM14 32h1v1h-1zM18 32h3v1h-3zM23 32h1v1h-1zM28 32h6v1h-6zM35 32h1v1h-1zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h3v1h-3zM16 33h1v1h-1zM19 33h1v1h-1zM22 33h1v1h-1zM26 33h1v1h-1zM28 33h2v1h-2zM32 33h1v1h-1zM35 33h2v1h-2zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM12 34h1v1h-1zM14 34h4v1h-4zM19 34h4v1h-4zM25 34h1v1h-1zM27 34h1v1h-1zM30 34h2v1h-2zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h1v1h-1zM16 35h1v1h-1zM19 35h1v1h-1zM24 35h3v1h-3zM29 35h1v1h-1zM32 35h3v1h-3zM4 36h7v1h-7zM12 36h1v1h-1zM14 36h1v1h-1zM17 36h5v1h-5zM27 36h2v1h-2zM30 36h2v1h-2zM34 36h2v1h-2z" fill="#0f2a3a"/></svg>Scan to open the app</div></div></section></div>';
+var LF='all';
+V.learn=function(){
+var maj=ALL.filter(function(s){return s[4]=='major'}),mnr=ALL.filter(function(s){return s[4]=='minor'});
+function item(s){return'<details><summary><span aria-hidden="true">'+s[0]+'</span>'+s[1]+'<span class="tag '+(s[4]=='major'?'t-bad':'t-warn')+'" style="margin:0 0 0 4px">'+(s[4]=='major'?'Major':'Minor')+'</span></summary><div class="dbody"><p><span class="tag t-bad">How it looks</span>'+s[2]+'</p><p><span class="tag t-warn">Impact</span>'+s[5]+'</p><p><span class="tag t-ok">What to do</span>'+s[3]+'</p></div></details>'}
+function sec(t,n,note,a){return'<h2 class="sec" style="margin-top:18px">'+t+' ('+a.length+')</h2><p class="muted" style="margin:0 0 10px">'+note+'</p>'+a.map(item).join('')}
+return'<h2 class="sec">Types of scams</h2>'+POSTER+'<div class="card"><h3>How scams are classified</h3><p style="margin:8px 0"><span class="tag t-bad">Major</span>Can cause large money loss or serious harm, and is hard to recover from.</p><p style="margin:0"><span class="tag t-warn">Minor</span>Usually small loss or a nuisance, but it can open the door to major scams if you respond.</p></div><div class="seg"><button class="sec'+(LF=='all'?' on':'')+'" onclick="LF=\'all\';render()">All ('+ALL.length+')</button><button class="sec'+(LF=='major'?' on':'')+'" onclick="LF=\'major\';render()">Major ('+maj.length+')</button><button class="sec'+(LF=='minor'?' on':'')+'" onclick="LF=\'minor\';render()">Minor ('+mnr.length+')</button></div>'+(LF!='minor'?sec('Major scams','','Report these to 1930 straight away if money or data is involved.',maj):'')+(LF!='major'?sec('Minor scams','','Don’t engage. Ignore, block and report them.',mnr):'')+'<div class="card" style="margin-top:12px"><h3>Warning signs</h3><ul style="margin:8px 0 0;padding-left:20px"><li>Urgency, fear or secrecy</li><li>Requests for OTP, PIN, CVV or passwords</li><li>Unknown links, APK files or app installs</li><li>Offers that are too good to be true</li><li>Payment demanded in gift cards, crypto or a personal account</li></ul></div>'};
+render();
+</script>
+</body>
+</html>
